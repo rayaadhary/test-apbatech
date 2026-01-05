@@ -1,9 +1,10 @@
+
 <div class="users-page">
   <h2>Users</h2>
 
-  <div class="actions">
-    <button (click)="startCreate()">New User</button>
-    <button (click)="loadUsers()">Refresh</button>
+  <div class="actions" style="gap: 12px;">
+    <button class="btn-primary" (click)="startCreate()">New User</button>
+    <button class="btn-refresh" (click)="loadUsers()">Refresh</button>
   </div>
 
   <p class="status" *ngIf="loading">Loading...</p>
