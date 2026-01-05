@@ -1,0 +1,90 @@
+<div class="users-page">
+  <h2>Users</h2>
+
+  <div class="actions">
+    <button (click)="startCreate()">New User</button>
+    <button (click)="loadUsers()">Refresh</button>
+  </div>
+
+  <p class="status" *ngIf="loading">Loading...</p>
+  <p class="status error" *ngIf="errorMsg">{{ errorMsg }}</p>
+  <p class="status success" *ngIf="successMsg">{{ successMsg }}</p>
+
+  <div class="form-wrapper" *ngIf="form">
+    <h3>{{ editingId == null ? 'Create User' : 'Edit User' }}</h3>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="grid">
+        <label>
+          Username
+          <input type="text" formControlName="username" />
+          <span class="invalid" *ngIf="controlInvalid('username')">Required, max 50</span>
+        </label>
+        <label>
+          Password
+          <input type="password" formControlName="password" />
+          <span class="invalid" *ngIf="controlInvalid('password')">8-80 chars</span>
+        </label>
+        <label>
+          Email
+          <input type="email" formControlName="email" />
+          <span class="invalid" *ngIf="controlInvalid('email')">Valid email required</span>
+        </label>
+        <label>
+          Nama
+          <input type="text" formControlName="nama" />
+          <span class="invalid" *ngIf="controlInvalid('nama')">Required, max 100</span>
+        </label>
+        <label>
+          Hak Akses
+          <input type="text" formControlName="hakakses" />
+          <span class="invalid" *ngIf="controlInvalid('hakakses')">Required, max 20</span>
+        </label>
+        <label>
+          Kode Klinik
+          <input type="text" formControlName="kdklinik" />
+          <span class="invalid" *ngIf="controlInvalid('kdklinik')">Required, max 10</span>
+        </label>
+        <label>
+          Kode Cabang
+          <input type="text" formControlName="kdcabang" />
+          <span class="invalid" *ngIf="controlInvalid('kdcabang')">Required, max 10</span>
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" [disabled]="saving">{{ editingId == null ? 'Create' : 'Update' }}</button>
+        <button type="button" (click)="cancelEdit()">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <table class="users-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Nama</th>
+        <th>Hak Akses</th>
+        <th>Klinik</th>
+        <th>Cabang</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of users">
+        <td>{{ u.id }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.nama }}</td>
+        <td>{{ u.hakakses }}</td>
+        <td>{{ u.kdklinik }}</td>
+        <td>{{ u.kdcabang }}</td>
+        <td>
+          <button (click)="startEdit(u)">Edit</button>
+          <button (click)="remove(u)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
